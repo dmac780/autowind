@@ -1,0 +1,30 @@
+{
+  "name": "autowind",
+  "version": "0.1.0",
+  "description": "Extract inline style attributes into atomic classes and emit a deduplicated CSS bundle",
+  "license": "MIT",
+  "readme": "README.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dmac780/autowind.git"
+  },
+  "bin": {
+    "autowind": "aw.js"
+  },
+  "files": [
+    "aw.js"
+  ],
+  "scripts": {
+    "build": "node aw.js",
+    "start": "node aw.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "keywords": [
+    "css",
+    "build-tool",
+    "atomic-css",
+    "inline-styles"
+  ]
+}
