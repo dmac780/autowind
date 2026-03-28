@@ -15,6 +15,7 @@ const args = process.argv.slice(2);
 let SRC_DIR  = "src";
 let DIST_DIR = "dist";
 let CSS_FILE = "autowind.css";
+let CLASS_PREFIX = "a";
 
 const SUCCESS_COLOR = "\x1b[32m";
 const RESET_COLOR   = "\x1b[0m";
@@ -27,7 +28,8 @@ let atom_list = [];
 const flag_map = {
   "--src": (val) => SRC_DIR = val,
   "--out": (val) => DIST_DIR = val,
-  "--css": (val) => CSS_FILE = val
+  "--css": (val) => CSS_FILE = val,
+  "--class": (val) => CLASS_PREFIX = val
 };
 
 for (let i = 0; i < args.length; i++) {
@@ -87,7 +89,7 @@ function parseStyle(style) {
  */
 function getAtom(decl) {
   if (!atom_map.has(decl)) {
-    const id = "a" + atom_list.length;
+    const id = CLASS_PREFIX + atom_list.length;
     atom_map.set(decl, id);
     atom_list.push(decl);
   }
@@ -153,8 +155,8 @@ function processHTML(html) {
 function buildCriticalCSS(set) {
   return [...set]
     .map(c => {
-      const i = parseInt(c.slice(1));
-      return `.a${i}{${atom_list[i]}}`;
+      const i = parseInt(c.slice(CLASS_PREFIX.length));
+      return `.${c}{${atom_list[i]}}`;
     })
     .join("");
 }
@@ -273,11 +275,11 @@ function main() {
 
   const fullCSS = atom_list
     .map((decl, i) => {
-      const atomClass = `a${i}`;
+      const atomClass = CLASS_PREFIX + i;
       if (only_critical_atoms.has(atomClass)) {
         return "";
       }
-      return `.a${i}{${decl}}`;
+      return `.${atomClass}{${decl}}`;
     })
     .filter(Boolean)
     .join("");

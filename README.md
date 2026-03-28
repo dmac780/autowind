@@ -57,6 +57,12 @@ This processes HTML in place (useful after Vite/webpack builds).
 npx autowind --src src --out dist --css styles.css
 ```
 
+### Customize Atomic Class Prefix
+
+```bash
+npx autowind --src dist --out dist --class myclassname
+```
+
 ### Integration with build tools
 
 Add to your `package.json`:
@@ -71,11 +77,12 @@ Add to your `package.json`:
 
 ## Configuration
 
-| Flag     | Default         | Description                                                      |
-|----------|-----------------|------------------------------------------------------------------|
-| `--src`  | `src`           | Source directory to process HTML files.                          |
-| `--out`  | `dist`          | Output directory where processed files and CSS are written.      |
-| `--css`  | `autowind.css`  | Output filename for the generated CSS bundle.                    |
+| Flag      | Default         | Description                                                      |
+|-----------|-----------------|------------------------------------------------------------------|
+| `--src`   | `src`           | Source directory to process HTML files.                          |
+| `--out`   | `dist`          | Output directory where processed files and CSS are written.      |
+| `--css`   | `autowind.css`  | Output filename for the generated CSS bundle.                    |
+| `--class` | `a`             | Generated atomic class prexfix (example: a0, a1, a2)             |
 
 ## Critical CSS
 
