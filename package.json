@@ -1,5 +1,5 @@
 {
-  "name": "autowind",
+  "name": "autowind-js",
   "version": "0.1.0",
   "description": "Extract inline style attributes into atomic classes and emit a deduplicated CSS bundle",
   "license": "MIT",

@@ -18,7 +18,7 @@ attribute, which inlines them in a page-level `<style>` tag without polluting th
 ## Installation
 
 ```bash
-npm install autowind
+npm install autowind-js
 ```
 
 Or use directly with npx:
